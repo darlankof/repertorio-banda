@@ -12,6 +12,7 @@ const LS = {
   dirty: 'rep.dirty',     // há alterações locais ainda não enviadas
   base: 'rep.base',       // carimbo de data da versão remota em que a local se baseia
   palcoSl: 'rep.palcoSl', // setlist escolhido no modo Palco
+  bandasAbertas: 'rep.bandasAbertas', // pastas de banda abertas na lista "por banda"
 };
 const DEFAULTS = { speed: 30, font: 26, transpose: 0 };
 
@@ -368,11 +369,19 @@ function renderPalcoLista() {
   sel.value = slId === POR_BANDA || data.setlists.some(s => s.id === slId) ? slId : '';
 
   palcoLista = listaAtual();
+  $('#listaMusicas').classList.toggle('por-banda', sel.value === POR_BANDA);
   if (sel.value === POR_BANDA) {
+    // Pastas recolhidas: só o nome da banda e a contagem; um toque abre/fecha a pasta
+    const abertas = new Set(lsGet(LS.bandasAbertas, []));
     let i = 0;
-    $('#listaMusicas').innerHTML = gruposPorBanda().map(g =>
-      `<li class="banda-titulo">${esc(g.banda)} <small>(${g.songs.length})</small></li>` +
-      g.songs.map(s => itemMusica(s, i++, false)).join('')).join('');
+    $('#listaMusicas').innerHTML = gruposPorBanda().map(g => {
+      const chave = g.banda.toLocaleLowerCase('pt-BR');
+      const aberta = abertas.has(chave);
+      const itens = g.songs.map(s => itemMusica(s, i++, false)).join('');
+      return `<li class="banda-titulo${aberta ? ' aberta' : ''}" data-banda="${esc(chave).replace(/"/g, '&quot;')}">` +
+        `<span class="seta">▸</span>${esc(g.banda)} <small>(${g.songs.length})</small></li>` +
+        (aberta ? itens : '');
+    }).join('');
   } else {
     $('#listaMusicas').innerHTML = palcoLista.map((id, i) => itemMusica(songById(id), i, true)).join('');
   }
@@ -483,6 +492,17 @@ document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () =>
 // ============================================================
 $('#palcoSetlist').addEventListener('change', e => { lsSet(LS.palcoSl, e.target.value); renderPalcoLista(); });
 $('#listaMusicas').addEventListener('click', e => {
+  const banda = e.target.closest('li[data-banda]');
+  if (banda) {
+    const abertas = new Set(lsGet(LS.bandasAbertas, []));
+    const chave = banda.dataset.banda;
+    if (abertas.has(chave)) abertas.delete(chave); else abertas.add(chave);
+    lsSet(LS.bandasAbertas, [...abertas]);
+    const rolagem = $('#palcoLista').scrollTop;
+    renderPalcoLista();
+    $('#palcoLista').scrollTop = rolagem;
+    return;
+  }
   const li = e.target.closest('li[data-i]');
   if (li) abrirMusica(+li.dataset.i);
 });

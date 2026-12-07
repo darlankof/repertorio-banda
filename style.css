@@ -117,14 +117,19 @@ label.btn { flex-direction: row; color: var(--fg); font-size: 16px; }
 .song-list li .artista { color: var(--dim); font-size: 16px; }
 .song-list li .tom { margin-left: auto; color: var(--chord); font-size: 16px; }
 .song-list li.banda-titulo {
-  counter-increment: none; background: none; cursor: default;
-  padding: 18px 4px 6px; margin-bottom: 4px;
-  font-size: 17px; font-weight: 700; color: var(--chord);
+  counter-increment: none; background: var(--bg2); cursor: pointer;
+  align-items: center; gap: 10px;
+  padding: 16px 14px; margin-bottom: 8px;
+  font-size: 19px; font-weight: 700; color: var(--chord);
   text-transform: uppercase; letter-spacing: .04em;
-  border-bottom: 1px solid var(--bg2); border-radius: 0;
+  border-left: 4px solid var(--chord);
 }
 .song-list li.banda-titulo::before { content: none; }
 .song-list li.banda-titulo small { color: var(--dim); font-weight: 400; text-transform: none; }
+.song-list li.banda-titulo .seta { display: inline-block; color: var(--dim); transition: transform .15s; }
+.song-list li.banda-titulo.aberta .seta { transform: rotate(90deg); }
+.song-list li.banda-titulo.aberta { background: var(--bg3); }
+.song-list.por-banda li[data-i] { margin-left: 26px; }
 
 /* ---------- Palco: leitura ---------- */
 #palcoLeitura { display: flex; flex-direction: column; }
@@ -159,7 +164,7 @@ label.btn { flex-direction: row; color: var(--fg); font-size: 16px; }
 .btn.play { min-width: 76px; background: var(--accent); border-color: var(--accent); color: #fff; font-size: 24px; }
 .btn.play.tocando { background: var(--danger); border-color: var(--danger); }
 .grupo { display: flex; align-items: center; gap: 6px; }
-.grupo.velocidade { flex: 1; min-width: 220px; }
+.grupo.velocidade { flex: .5; min-width: 110px; }
 .grupo.velocidade input[type=range] { flex: 1; height: 40px; accent-color: var(--accent); }
 .info { color: var(--dim); font-size: 15px; }
 .info.num { min-width: 2.2em; text-align: right; color: var(--fg); }
