@@ -80,7 +80,7 @@
       <!-- Abas internas do editor -->
       <div class="subtabs">
         <button data-sub="musica" class="subtab active">Música</button>
-        <button data-sub="setlists" class="subtab">Setlists</button>
+        <button data-sub="setlists" class="subtab">Listas</button>
         <button data-sub="sinc" class="subtab">Sincronização</button>
       </div>
 
@@ -128,25 +128,28 @@
         </form>
       </div>
 
-      <!-- Setlists -->
+      <!-- Listas (repertórios específicos) -->
       <div id="subSetlists" class="sub hidden">
+        <p class="hint">Monte listas com parte do repertório (ex.: Festa da turma, Ensaio Grunge). Marque as músicas na coluna da direita e ajuste a ordem na da esquerda. No modo Palco, escolha a lista em “Mostrar”.</p>
         <div class="linha">
-          <label class="grow">Setlist
+          <label class="grow">Lista
             <select id="slSelect"></select>
           </label>
-          <button id="btnSlNovo" class="btn">+ Novo setlist</button>
+          <button id="btnSlNovo" class="btn primary">+ Nova lista</button>
           <button id="btnSlRenomear" class="btn">Renomear</button>
+          <button id="btnSlPalco" class="btn">Abrir no Palco</button>
           <button id="btnSlExcluir" class="btn danger">Excluir</button>
         </div>
         <div class="duas-colunas">
           <div>
-            <h3>Ordem do show</h3>
+            <h3>Ordem <span id="slContagem" class="hint inline"></span></h3>
             <ol id="slMusicas" class="sl-list"></ol>
-            <p id="slVazio" class="hint hidden">Setlist vazio. Adicione músicas da coluna ao lado.</p>
+            <p id="slVazio" class="hint hidden">Lista vazia. Marque as músicas na coluna ao lado.</p>
           </div>
           <div>
-            <h3>Adicionar música</h3>
-            <ul id="slDisponiveis" class="sl-list"></ul>
+            <h3>Músicas do repertório</h3>
+            <input id="slBusca" type="search" placeholder="Buscar música ou banda…">
+            <ul id="slDisponiveis" class="sl-list sl-marcar"></ul>
           </div>
         </div>
       </div>

@@ -326,29 +326,56 @@ let palcoLista = [];   // ids das músicas na ordem atual
 let palcoIdx = -1;     // posição da música aberta
 let atual = null;      // música aberta
 
+const POR_BANDA = '__banda'; // valor do seletor "Mostrar" para a lista agrupada por banda
+const SEM_BANDA = 'Sem banda';
+const porTitulo = (a, b) => a.title.localeCompare(b.title, 'pt-BR');
+const bandaDe = s => (s.artist || '').trim();
+
+// Grupos [{ banda, songs }] em ordem alfabética de banda; músicas sem banda ficam no fim
+function gruposPorBanda() {
+  const grupos = new Map();
+  for (const s of data.songs) {
+    const nome = bandaDe(s);
+    const chave = nome.toLocaleLowerCase('pt-BR');
+    if (!grupos.has(chave)) grupos.set(chave, { banda: nome || SEM_BANDA, vazio: !nome, songs: [] });
+    grupos.get(chave).songs.push(s);
+  }
+  return [...grupos.values()]
+    .sort((a, b) => (a.vazio - b.vazio) || a.banda.localeCompare(b.banda, 'pt-BR'))
+    .map(g => ({ ...g, songs: g.songs.sort(porTitulo) }));
+}
+
 function listaAtual() {
   const slId = lsGet(LS.palcoSl, '');
+  if (slId === POR_BANDA) return gruposPorBanda().flatMap(g => g.songs.map(s => s.id));
   const sl = data.setlists.find(s => s.id === slId);
   if (sl) return sl.songs.filter(id => songById(id));
-  return [...data.songs]
-    .sort((a, b) => a.title.localeCompare(b.title, 'pt-BR'))
-    .map(s => s.id);
+  return [...data.songs].sort(porTitulo).map(s => s.id);
+}
+
+function itemMusica(s, i, comArtista) {
+  return `<li data-i="${i}"><span>${esc(s.title)}</span>` +
+    (comArtista && s.artist ? `<span class="artista">${esc(s.artist)}</span>` : '') +
+    (s.key ? `<span class="tom">${esc(s.key)}</span>` : '') + '</li>';
 }
 
 function renderPalcoLista() {
   const sel = $('#palcoSetlist');
   const slId = lsGet(LS.palcoSl, '');
   sel.innerHTML = '<option value="">Todas as músicas (A–Z)</option>' +
-    data.setlists.map(s => `<option value="${s.id}">Setlist: ${esc(s.name)}</option>`).join('');
-  sel.value = data.setlists.some(s => s.id === slId) ? slId : '';
+    `<option value="${POR_BANDA}">Todas as músicas (por banda)</option>` +
+    data.setlists.map(s => `<option value="${s.id}">Lista: ${esc(s.name)}</option>`).join('');
+  sel.value = slId === POR_BANDA || data.setlists.some(s => s.id === slId) ? slId : '';
 
   palcoLista = listaAtual();
-  $('#listaMusicas').innerHTML = palcoLista.map((id, i) => {
-    const s = songById(id);
-    return `<li data-i="${i}"><span>${esc(s.title)}</span>` +
-      (s.artist ? `<span class="artista">${esc(s.artist)}</span>` : '') +
-      (s.key ? `<span class="tom">${esc(s.key)}</span>` : '') + '</li>';
-  }).join('');
+  if (sel.value === POR_BANDA) {
+    let i = 0;
+    $('#listaMusicas').innerHTML = gruposPorBanda().map(g =>
+      `<li class="banda-titulo">${esc(g.banda)} <small>(${g.songs.length})</small></li>` +
+      g.songs.map(s => itemMusica(s, i++, false)).join('')).join('');
+  } else {
+    $('#listaMusicas').innerHTML = palcoLista.map((id, i) => itemMusica(songById(id), i, true)).join('');
+  }
   $('#listaVazia').classList.toggle('hidden', palcoLista.length > 0);
 }
 
@@ -456,7 +483,7 @@ document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () =>
 // ============================================================
 $('#palcoSetlist').addEventListener('change', e => { lsSet(LS.palcoSl, e.target.value); renderPalcoLista(); });
 $('#listaMusicas').addEventListener('click', e => {
-  const li = e.target.closest('li');
+  const li = e.target.closest('li[data-i]');
   if (li) abrirMusica(+li.dataset.i);
 });
 $('#btnVoltar').addEventListener('click', () => { renderPalcoLista(); showView('palcoLista'); });
@@ -641,42 +668,63 @@ function renderSetlists() {
   if (!data.setlists.some(s => s.id === slSelId)) slSelId = data.setlists[0]?.id || null;
   $('#slSelect').innerHTML = data.setlists.length
     ? data.setlists.map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join('')
-    : '<option value="">(nenhum setlist)</option>';
+    : '<option value="">(nenhuma lista)</option>';
   $('#slSelect').value = slSelId || '';
   const sl = data.setlists.find(s => s.id === slSelId);
+  ['#btnSlRenomear', '#btnSlPalco', '#btnSlExcluir'].forEach(b => { $(b).disabled = !sl; });
 
+  if (sl) sl.songs = sl.songs.filter(id => songById(id)); // descarta músicas já excluídas
   const usados = new Set(sl ? sl.songs : []);
+  $('#slContagem').textContent = sl ? `(${sl.songs.length} música${sl.songs.length === 1 ? '' : 's'})` : '';
   $('#slMusicas').innerHTML = sl ? sl.songs.map((id, i) => {
     const s = songById(id);
-    if (!s) return '';
-    return `<li><span>${esc(s.title)}</span>` +
+    return `<li><span>${esc(s.title)}${s.artist ? ` <small>${esc(s.artist)}</small>` : ''}</span>` +
       `<button class="btn" data-acao="sobe" data-i="${i}" title="Subir">↑</button>` +
       `<button class="btn" data-acao="desce" data-i="${i}" title="Descer">↓</button>` +
-      `<button class="btn danger" data-acao="tira" data-i="${i}" title="Tirar do setlist">✕</button></li>`;
+      `<button class="btn danger" data-acao="tira" data-i="${i}" title="Tirar da lista">✕</button></li>`;
   }).join('') : '';
   $('#slVazio').classList.toggle('hidden', !sl || sl.songs.length > 0);
 
-  $('#slDisponiveis').innerHTML = sl ? [...data.songs]
-    .filter(s => !usados.has(s.id))
-    .sort((a, b) => a.title.localeCompare(b.title, 'pt-BR'))
-    .map(s => `<li><span>${esc(s.title)}</span><button class="btn" data-add="${s.id}">+ Adicionar</button></li>`)
-    .join('') : '<li><span class="hint">Crie um setlist primeiro.</span></li>';
+  if (!sl) {
+    $('#slDisponiveis').innerHTML = '<li><span class="hint">Crie uma lista primeiro (“+ Nova lista”).</span></li>';
+    return;
+  }
+  // Todas as músicas do repertório, por banda, com caixa de marcação
+  const q = $('#slBusca').value.trim().toLocaleLowerCase('pt-BR');
+  const casa = s => !q || (s.title + ' ' + (s.artist || '')).toLocaleLowerCase('pt-BR').includes(q);
+  const html = gruposPorBanda().map(g => {
+    const itens = g.songs.filter(casa);
+    if (!itens.length) return '';
+    return `<li class="banda-titulo">${esc(g.banda)}</li>` + itens.map(s =>
+      `<li><label class="marcar"><input type="checkbox" data-marca="${s.id}"${usados.has(s.id) ? ' checked' : ''}>` +
+      `<span>${esc(s.title)}</span></label></li>`).join('');
+  }).join('');
+  $('#slDisponiveis').innerHTML = html || '<li><span class="hint">Nenhuma música encontrada.</span></li>';
 }
 
 $('#slSelect').addEventListener('change', e => { slSelId = e.target.value; renderSetlists(); });
+$('#slBusca').addEventListener('input', renderSetlists);
+$('#btnSlPalco').addEventListener('click', () => {
+  if (!slSelId) return;
+  lsSet(LS.palcoSl, slSelId);
+  renderPalcoLista();
+  showView('palcoLista');
+});
 $('#btnSlNovo').addEventListener('click', () => {
-  const nome = prompt('Nome do setlist (ex.: Show 20/12 — Bar do Zé):');
+  const nome = prompt('Nome da lista (ex.: Festa da turma, Ensaio Grunge):');
   if (!nome || !nome.trim()) return;
   const sl = { id: uid(), name: nome.trim(), songs: [] };
   data.setlists.push(sl);
   slSelId = sl.id;
+  $('#slBusca').value = '';
   saveData();
   renderSetlists();
+  toast('Lista criada. Agora marque as músicas.');
 });
 $('#btnSlRenomear').addEventListener('click', () => {
   const sl = data.setlists.find(s => s.id === slSelId);
   if (!sl) return;
-  const nome = prompt('Novo nome do setlist:', sl.name);
+  const nome = prompt('Novo nome da lista:', sl.name);
   if (!nome || !nome.trim()) return;
   sl.name = nome.trim();
   saveData();
@@ -684,7 +732,7 @@ $('#btnSlRenomear').addEventListener('click', () => {
 });
 $('#btnSlExcluir').addEventListener('click', () => {
   const sl = data.setlists.find(s => s.id === slSelId);
-  if (!sl || !confirm(`Excluir o setlist “${sl.name}”? As músicas continuam cadastradas.`)) return;
+  if (!sl || !confirm(`Excluir a lista “${sl.name}”? As músicas continuam cadastradas no repertório.`)) return;
   data.setlists = data.setlists.filter(s => s.id !== sl.id);
   saveData();
   renderSetlists();
@@ -701,13 +749,17 @@ $('#slMusicas').addEventListener('click', e => {
   saveData();
   renderSetlists();
 });
-$('#slDisponiveis').addEventListener('click', e => {
-  const b = e.target.closest('button[data-add]');
+$('#slDisponiveis').addEventListener('change', e => {
+  const cb = e.target.closest('input[data-marca]');
   const sl = data.setlists.find(s => s.id === slSelId);
-  if (!b || !sl) return;
-  sl.songs.push(b.dataset.add);
+  if (!cb || !sl) return;
+  const id = cb.dataset.marca;
+  if (cb.checked) { if (!sl.songs.includes(id)) sl.songs.push(id); }
+  else sl.songs = sl.songs.filter(x => x !== id);
   saveData();
+  const rolagem = $('#slDisponiveis').scrollTop;
   renderSetlists();
+  $('#slDisponiveis').scrollTop = rolagem;
 });
 
 // ============================================================

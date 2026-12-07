@@ -116,6 +116,15 @@ label.btn { flex-direction: row; color: var(--fg); font-size: 16px; }
 .song-list li::before { content: counter(n); color: var(--dim); min-width: 1.6em; text-align: right; }
 .song-list li .artista { color: var(--dim); font-size: 16px; }
 .song-list li .tom { margin-left: auto; color: var(--chord); font-size: 16px; }
+.song-list li.banda-titulo {
+  counter-increment: none; background: none; cursor: default;
+  padding: 18px 4px 6px; margin-bottom: 4px;
+  font-size: 17px; font-weight: 700; color: var(--chord);
+  text-transform: uppercase; letter-spacing: .04em;
+  border-bottom: 1px solid var(--bg2); border-radius: 0;
+}
+.song-list li.banda-titulo::before { content: none; }
+.song-list li.banda-titulo small { color: var(--dim); font-weight: 400; text-transform: none; }
 
 /* ---------- Palco: leitura ---------- */
 #palcoLeitura { display: flex; flex-direction: column; }
@@ -190,6 +199,23 @@ h3 { margin: 18px 0 8px; }
 }
 .sl-list li span { flex: 1; }
 .sl-list li .btn { padding: 4px 10px; font-size: 14px; }
+.sl-list li span small { color: var(--dim); margin-left: 6px; }
+#slBusca { width: 100%; margin-bottom: 8px; box-sizing: border-box; }
+.sl-marcar { list-style: none; padding: 0; max-height: 60vh; overflow-y: auto; }
+.sl-marcar li.banda-titulo {
+  background: none; padding: 12px 4px 4px; margin: 0;
+  font-weight: 700; font-size: 14px; color: var(--chord);
+  text-transform: uppercase; letter-spacing: .04em;
+}
+.sl-marcar label.marcar {
+  display: flex; flex-direction: row; align-items: center; gap: 10px; flex: 1;
+  cursor: pointer; color: var(--fg); font-size: 16px; text-align: left;
+}
+.sl-marcar label.marcar span { flex: 1; }
+.sl-marcar input[type="checkbox"] {
+  width: 20px; height: 20px; min-width: 0; margin: 0; padding: 0;
+  accent-color: var(--chord); flex: 0 0 auto;
+}
 
 /* ---------- Aviso flutuante ---------- */
 .toast {
