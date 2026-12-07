@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111111">
+  <title>Repertório</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Barra superior -->
+  <header id="topbar">
+    <span class="brand">🎤 Repertório</span>
+    <nav>
+      <button data-mode="palco" class="tab active">Palco</button>
+      <button data-mode="editor" class="tab">Editor</button>
+    </nav>
+    <span id="syncStatus" class="status"></span>
+  </header>
+
+  <!-- ===================== MODO PALCO: LISTA ===================== -->
+  <section id="palcoLista" class="view">
+    <div class="toolbar">
+      <label>Mostrar:
+        <select id="palcoSetlist"></select>
+      </label>
+      <button id="btnAtualizar" class="btn">⟳ Atualizar músicas</button>
+    </div>
+    <ol id="listaMusicas" class="song-list"></ol>
+    <p id="listaVazia" class="hint hidden">Nenhuma música ainda. Cadastre as músicas no modo Editor.</p>
+  </section>
+
+  <!-- ===================== MODO PALCO: LEITURA ===================== -->
+  <section id="palcoLeitura" class="view hidden">
+    <div id="leituraTopo">
+      <button id="btnVoltar" class="btn small">☰ Lista</button>
+      <div id="leituraTitulo"></div>
+      <div id="leituraPos"></div>
+    </div>
+    <div id="scroller">
+      <div id="letra"></div>
+      <div id="fimLetra">— fim —</div>
+    </div>
+    <div id="controles">
+      <button id="btnAnterior" class="btn ctl" title="Música anterior">⏮</button>
+      <button id="btnFonteMenos" class="btn ctl" title="Diminuir letra">A−</button>
+      <button id="btnFonteMais" class="btn ctl" title="Aumentar letra">A+</button>
+      <div class="grupo">
+        <button id="btnTomMenos" class="btn ctl" title="Baixar meio tom">♭</button>
+        <span id="tomInfo" class="info">Tom</span>
+        <button id="btnTomMais" class="btn ctl" title="Subir meio tom">♯</button>
+      </div>
+      <div class="grupo velocidade">
+        <span class="info">🐢</span>
+        <input id="velocidade" type="range" min="1" max="100" step="1">
+        <span class="info">🐇</span>
+        <span id="velInfo" class="info num"></span>
+      </div>
+      <button id="btnPlay" class="btn ctl play" title="Iniciar/pausar rolagem">▶</button>
+      <button id="btnProxima" class="btn ctl" title="Próxima música">⏭</button>
+    </div>
+  </section>
+
+  <!-- ===================== MODO EDITOR ===================== -->
+  <section id="editor" class="view hidden">
+    <aside id="edLateral">
+      <div class="toolbar">
+        <button id="btnNova" class="btn primary">+ Nova música</button>
+      </div>
+      <input id="edBusca" type="search" placeholder="Buscar música…">
+      <ul id="edLista" class="ed-list"></ul>
+    </aside>
+
+    <main id="edPrincipal">
+      <!-- Abas internas do editor -->
+      <div class="subtabs">
+        <button data-sub="musica" class="subtab active">Música</button>
+        <button data-sub="setlists" class="subtab">Setlists</button>
+        <button data-sub="sinc" class="subtab">Sincronização</button>
+      </div>
+
+      <!-- Edição de música -->
+      <div id="subMusica" class="sub">
+        <p id="edNada" class="hint">Selecione uma música à esquerda ou clique em “+ Nova música”.</p>
+        <form id="edForm" class="hidden" autocomplete="off">
+          <div class="linha">
+            <label class="grow">Título <input id="fTitulo" required></label>
+            <label class="grow">Artista <input id="fArtista"></label>
+          </div>
+          <div class="linha">
+            <label>Tom <input id="fTom" size="5" placeholder="ex.: G"></label>
+            <label>Velocidade de rolagem (1–100) <input id="fVel" type="number" min="1" max="100"></label>
+            <label>Tamanho da letra <input id="fFonte" type="number" min="12" max="80"></label>
+          </div>
+          <label>Letra e cifra
+            <span class="hint inline">Cole no formato do Cifra Club: acordes na linha de cima, letra embaixo. Seções entre colchetes, ex.: [Refrão].</span>
+            <textarea id="fTexto" spellcheck="false" rows="22"></textarea>
+          </label>
+          <div class="linha acoes">
+            <button type="submit" class="btn primary">Salvar</button>
+            <button type="button" id="btnPreview" class="btn">Ver no modo Palco</button>
+            <span class="spacer"></span>
+            <button type="button" id="btnExcluir" class="btn danger">Excluir música</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Setlists -->
+      <div id="subSetlists" class="sub hidden">
+        <div class="linha">
+          <label class="grow">Setlist
+            <select id="slSelect"></select>
+          </label>
+          <button id="btnSlNovo" class="btn">+ Novo setlist</button>
+          <button id="btnSlRenomear" class="btn">Renomear</button>
+          <button id="btnSlExcluir" class="btn danger">Excluir</button>
+        </div>
+        <div class="duas-colunas">
+          <div>
+            <h3>Ordem do show</h3>
+            <ol id="slMusicas" class="sl-list"></ol>
+            <p id="slVazio" class="hint hidden">Setlist vazio. Adicione músicas da coluna ao lado.</p>
+          </div>
+          <div>
+            <h3>Adicionar música</h3>
+            <ul id="slDisponiveis" class="sl-list"></ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sincronização -->
+      <div id="subSinc" class="sub hidden">
+        <h3>GitHub (notebook ⇄ tablet)</h3>
+        <p class="hint">No notebook, preencha os três campos para enviar as músicas. No tablet, basta abrir o app pelo endereço do GitHub Pages e tocar em “Atualizar músicas”; o token não é necessário lá.</p>
+        <div class="linha">
+          <label class="grow">Usuário do GitHub <input id="ghOwner" placeholder="ex.: meuusuario"></label>
+          <label class="grow">Repositório <input id="ghRepo" placeholder="ex.: repertorio-banda"></label>
+        </div>
+        <label>Token de acesso (fica salvo só neste aparelho)
+          <input id="ghToken" type="password" placeholder="github_pat_…">
+        </label>
+        <div class="linha acoes">
+          <button id="btnGhSalvarCfg" class="btn">Salvar configuração</button>
+          <button id="btnGhEnviar" class="btn primary">⇪ Enviar músicas para o GitHub</button>
+          <button id="btnGhBaixar" class="btn">⇩ Baixar músicas do GitHub</button>
+        </div>
+        <p id="ghMsg" class="msg"></p>
+
+        <h3>Cópia de segurança (sem internet)</h3>
+        <p class="hint">Exporta todas as músicas num arquivo .json, que pode ser levado ao tablet por cabo, Google Drive ou Telegram e importado lá.</p>
+        <div class="linha acoes">
+          <button id="btnExportar" class="btn">Exportar arquivo</button>
+          <label class="btn">Importar arquivo <input id="inImportar" type="file" accept=".json,application/json" hidden></label>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

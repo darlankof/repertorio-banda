@@ -1,0 +1,15 @@
+{
+  "updated": "2026-12-07T12:00:00.000Z",
+  "songs": [
+    {
+      "id": "exemplo1",
+      "title": "Música de Exemplo",
+      "artist": "Repertório",
+      "key": "G",
+      "speed": 30,
+      "font": 26,
+      "text": "[Intro] G  D/F#  Em  C\n\n[Primeira Parte]\n\nG              D/F#\n  Esta é uma letra de teste\nEm                C\n  Só para ver como fica\nG               D/F#\n  Os acordes ficam em cima\nEm           C       D\n  E a letra logo abaixo\n\n[Refrão]\n\nC          D\n  Toque na tela\n      G        Em\nPara a rolagem começar\nC           D\n  Toque de novo\n        G\nPara ela parar\n\n[Segunda Parte]\n\nG              D/F#\n  Use os botões ♭ e ♯\nEm                C\n  Para mudar o tom\nG               D/F#\n  E o A+ e o A−\nEm           C       D\n  Para o tamanho da letra\n\n[Final] C  D  G"
+    }
+  ],
+  "setlists": []
+}
