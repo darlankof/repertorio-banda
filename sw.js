@@ -1,6 +1,6 @@
 // Service worker: guarda o app para funcionar sem internet.
 // Ao alterar qualquer arquivo do app, aumente a versão abaixo.
-const CACHE = 'repertorio-v1';
+const CACHE = 'repertorio-v2';
 const ARQUIVOS = ['./', 'index.html', 'style.css', 'app.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'songs.json'];
 
 self.addEventListener('install', e => {
@@ -15,8 +15,8 @@ self.addEventListener('activate', e => {
   );
 });
 
-// Arquivos do próprio app: responde com o que estiver guardado e atualiza em segundo plano.
-// Chamadas à API do GitHub passam direto (as músicas ficam guardadas pelo próprio app).
+// Arquivos do próprio app: tenta a versão mais nova na internet (até 3 s);
+// sem conexão, usa a cópia guardada. Chamadas à API do GitHub passam direto.
 self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== location.origin) return;
@@ -25,10 +25,11 @@ self.addEventListener('fetch', e => {
   e.respondWith(
     caches.open(CACHE).then(async cache => {
       const guardado = await cache.match(e.request, { ignoreSearch: true });
-      const rede = fetch(e.request)
-        .then(r => { if (r.ok) cache.put(e.request, r.clone()); return r; })
-        .catch(() => guardado);
-      return guardado || rede;
+      const rede = fetch(e.request, { cache: 'no-cache' })
+        .then(r => { if (r.ok) cache.put(e.request, r.clone()); return r; });
+      if (!guardado) return rede;
+      const limite = new Promise(res => setTimeout(() => res(guardado), 3000));
+      return Promise.race([rede.catch(() => guardado), limite]);
     })
   );
 });

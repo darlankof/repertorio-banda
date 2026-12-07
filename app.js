@@ -162,18 +162,147 @@ function renderChordLine(line, semis, flat) {
   return html;
 }
 
+// ============================================================
+// Formatação (negrito, itálico, sublinhado, cor)
+// Guardada à parte do texto, por linha: song.fmt = { "3": [[início, fim, "biu", "#cor"]] },
+// para não inserir caracteres na letra e não desalinhar os acordes.
+// ============================================================
+const corValida = c => (/^#[0-9a-f]{6}$/i.test(c || '') ? c.toLowerCase() : '');
+
+function hexCor(c) {
+  c = (c || '').trim().toLowerCase();
+  if (/^#[0-9a-f]{6}$/.test(c)) return c;
+  if (/^#[0-9a-f]{3}$/.test(c)) return '#' + [...c.slice(1)].map(x => x + x).join('');
+  const m = c.match(/^rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+  if (m) return '#' + m.slice(1, 4).map(n => (+n).toString(16).padStart(2, '0')).join('');
+  return '';
+}
+
+function envolver(html, flags, cor, modo) {
+  cor = corValida(cor);
+  if (modo === 'editor') {
+    if (cor) html = `<font color="${cor}">${html}</font>`;
+    if (flags.includes('u')) html = `<u>${html}</u>`;
+    if (flags.includes('i')) html = `<i>${html}</i>`;
+    if (flags.includes('b')) html = `<b>${html}</b>`;
+    return html;
+  }
+  const css = (flags.includes('b') ? 'font-weight:700;' : '') +
+    (flags.includes('i') ? 'font-style:italic;' : '') +
+    (flags.includes('u') ? 'text-decoration:underline;' : '') +
+    (cor ? `color:${cor};` : '');
+  return css ? `<span style="${css}">${html}</span>` : html;
+}
+
+// Desenha um trecho de linha aplicando os intervalos formatados (deslocados por "offset")
+function renderEstilizado(text, spans, offset, modo) {
+  if (!spans || !spans.length) return esc(text);
+  let out = '', pos = 0;
+  for (const [s0, e0, flags = '', cor = ''] of [...spans].sort((a, b) => a[0] - b[0])) {
+    const s = Math.max(Math.min(s0 - offset, text.length), pos);
+    const e = Math.min(e0 - offset, text.length);
+    if (e <= s) continue;
+    out += esc(text.slice(pos, s)) + envolver(esc(text.slice(s, e)), flags, cor, modo);
+    pos = e;
+  }
+  return out + esc(text.slice(pos));
+}
+
+// Conteúdo do editor (HTML) a partir de texto + formatação
+function htmlEditor(song) {
+  const fmt = song.fmt || {};
+  return (song.text || '').replace(/\r/g, '').split('\n')
+    .map((l, i) => renderEstilizado(l, fmt[i], 0, 'editor')).join('\n');
+}
+
+// Texto + formatação a partir do conteúdo do editor
+function lerEditor(root) {
+  const linhas = [[]];
+  let noInicio = true, quebraPendente = false;
+  const quebra = () => { linhas.push([]); noInicio = true; quebraPendente = false; };
+  const BLOCO = /^(DIV|P|LI|H[1-6]|PRE|BLOCKQUOTE)$/;
+  const ultimo = n => { let x = n.nextSibling; while (x && x.nodeType === 3 && !x.data) x = x.nextSibling; return !x; };
+
+  function estilo(el, st) {
+    const s = { ...st }, n = el.nodeName, cs = el.style;
+    if (n === 'B' || n === 'STRONG') s.b = true;
+    if (n === 'I' || n === 'EM') s.i = true;
+    if (n === 'U') s.u = true;
+    if (n === 'FONT' && el.getAttribute('color')) s.c = hexCor(el.getAttribute('color'));
+    if (cs) {
+      if (cs.fontWeight === 'bold' || +cs.fontWeight >= 600) s.b = true;
+      if (cs.fontWeight === 'normal') s.b = false;
+      if (cs.fontStyle === 'italic') s.i = true;
+      if (/underline/.test(cs.textDecorationLine || cs.textDecoration || '')) s.u = true;
+      if (cs.color) s.c = hexCor(cs.color);
+    }
+    return s;
+  }
+
+  function percorrer(no, st) {
+    for (const ch of no.childNodes) {
+      if (ch.nodeType === 3) {
+        if (!ch.data) continue;
+        if (quebraPendente) quebra();
+        ch.data.replace(/\t/g, '    ').replace(/ /g, ' ').split('\n').forEach((p, i) => {
+          if (i > 0) quebra();
+          if (p) { linhas[linhas.length - 1].push({ t: p, ...st }); noInicio = false; }
+        });
+      } else if (ch.nodeName === 'BR') {
+        if (quebraPendente) quebra();
+        if (!ultimo(ch)) quebra(); // <br> final de um bloco é só marcador de linha vazia
+      } else if (ch.nodeType === 1) {
+        const st2 = estilo(ch, st);
+        if (BLOCO.test(ch.nodeName)) {
+          if (quebraPendente || !noInicio) quebra();
+          percorrer(ch, st2);
+          quebraPendente = true;
+        } else {
+          percorrer(ch, st2);
+        }
+      }
+    }
+  }
+  percorrer(root, {});
+
+  const textos = linhas.map(r => r.map(x => x.t).join(''));
+  while (textos.length > 1 && !textos[textos.length - 1].trim()) { textos.pop(); linhas.pop(); }
+
+  const fmt = {};
+  linhas.forEach((runs, i) => {
+    let pos = 0;
+    const spans = [];
+    for (const r of runs) {
+      const flags = (r.b ? 'b' : '') + (r.i ? 'i' : '') + (r.u ? 'u' : '');
+      const cor = corValida(r.c);
+      const fim = pos + r.t.length;
+      if (flags || cor) {
+        const ant = spans[spans.length - 1];
+        if (ant && ant[1] === pos && ant[2] === flags && (ant[3] || '') === cor) ant[1] = fim;
+        else spans.push(cor ? [pos, fim, flags, cor] : [pos, fim, flags]);
+      }
+      pos = fim;
+    }
+    if (spans.length) fmt[i] = spans;
+  });
+  return { text: textos.join('\n'), fmt: Object.keys(fmt).length ? fmt : null };
+}
+
 function renderSong(song, semis) {
   const flat = preferFlat(song, semis);
+  const fmt = song.fmt || {};
   const lines = (song.text || '').replace(/\r/g, '').split('\n');
-  return lines.map(line => {
+  return lines.map((line, i) => {
     const sec = line.match(/^(\s*\[[^\]]*\])(.*)$/);
     if (sec) {
       const rest = sec[2];
-      const restHtml = isChordLine(rest) ? renderChordLine(rest, semis, flat) : esc(rest);
+      const restHtml = isChordLine(rest)
+        ? renderChordLine(rest, semis, flat)
+        : renderEstilizado(rest, fmt[i], sec[1].length, 'palco');
       return `<span class="secao">${esc(sec[1])}</span>${restHtml}`;
     }
     if (isChordLine(line)) return renderChordLine(line, semis, flat);
-    return esc(line);
+    return renderEstilizado(line, fmt[i], 0, 'palco');
   }).join('\n');
 }
 
@@ -374,8 +503,41 @@ function renderEdForm() {
   $('#fTom').value = s.key || '';
   $('#fVel').value = s.speed ?? DEFAULTS.speed;
   $('#fFonte').value = s.font ?? DEFAULTS.font;
-  $('#fTexto').value = s.text || '';
+  $('#fTexto').innerHTML = htmlEditor(s);
 }
+
+// ---------- Barra de formatação ----------
+let selecaoSalva = null;
+document.addEventListener('selectionchange', () => {
+  const sel = getSelection();
+  if (sel.rangeCount && $('#fTexto').contains(sel.anchorNode)) selecaoSalva = sel.getRangeAt(0).cloneRange();
+});
+function aplicarFormato(cmd, valor) {
+  const ed = $('#fTexto');
+  const sel = getSelection();
+  const dentro = sel.rangeCount && ed.contains(sel.anchorNode) && !sel.isCollapsed;
+  ed.focus();
+  // só restaura a seleção guardada se ela se perdeu (ex.: ao abrir o seletor de cor)
+  if (!dentro && selecaoSalva) { sel.removeAllRanges(); sel.addRange(selecaoSalva); }
+  document.execCommand('styleWithCSS', false, false);
+  document.execCommand(cmd, false, valor);
+}
+$('#fmtBarra').addEventListener('mousedown', e => {
+  if (e.target.closest('button')) e.preventDefault(); // mantém a seleção no texto
+});
+$('#fmtBarra').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  if (b.dataset.cmd) aplicarFormato(b.dataset.cmd);
+  else if (b.dataset.cor) aplicarFormato('foreColor', b.dataset.cor);
+});
+$('#corLivre').addEventListener('change', e => aplicarFormato('foreColor', e.target.value));
+// Colar sempre como texto puro (a formatação de sites como o Cifra Club é descartada)
+$('#fTexto').addEventListener('paste', e => {
+  e.preventDefault();
+  const t = e.clipboardData.getData('text/plain').replace(/\r/g, '').replace(/\t/g, '    ');
+  document.execCommand('insertText', false, t);
+});
 
 function renderEditor() {
   renderEdLista();
@@ -416,7 +578,9 @@ $('#edForm').addEventListener('submit', e => {
   s.key = $('#fTom').value.trim();
   s.speed = Math.min(Math.max(+$('#fVel').value || DEFAULTS.speed, 1), 100);
   s.font = Math.min(Math.max(+$('#fFonte').value || DEFAULTS.font, 12), 80);
-  s.text = $('#fTexto').value.replace(/\t/g, '    ');
+  const lido = lerEditor($('#fTexto'));
+  s.text = lido.text;
+  if (lido.fmt) s.fmt = lido.fmt; else delete s.fmt;
   // os padrões da música passam a valer neste aparelho
   const p = prefs.songs[s.id];
   if (p) { delete p.speed; delete p.font; lsSet(LS.prefs, prefs); }

@@ -98,8 +98,26 @@
           </div>
           <label>Letra e cifra
             <span class="hint inline">Cole no formato do Cifra Club: acordes na linha de cima, letra embaixo. Seções entre colchetes, ex.: [Refrão].</span>
-            <textarea id="fTexto" spellcheck="false" rows="22"></textarea>
           </label>
+          <div id="fmtBarra" class="fmt-barra">
+            <button type="button" class="btn fmt" data-cmd="bold" title="Negrito (Ctrl+B)"><b>N</b></button>
+            <button type="button" class="btn fmt" data-cmd="italic" title="Itálico (Ctrl+I)"><i>I</i></button>
+            <button type="button" class="btn fmt" data-cmd="underline" title="Sublinhado (Ctrl+U)"><u>S</u></button>
+            <span class="sep"></span>
+            <span class="info">Cor:</span>
+            <button type="button" class="cor" data-cor="#ff4d5a" style="background:#ff4d5a" title="Vermelho"></button>
+            <button type="button" class="cor" data-cor="#ff9f1c" style="background:#ff9f1c" title="Laranja"></button>
+            <button type="button" class="cor" data-cor="#ffe14d" style="background:#ffe14d" title="Amarelo"></button>
+            <button type="button" class="cor" data-cor="#5fd68a" style="background:#5fd68a" title="Verde"></button>
+            <button type="button" class="cor" data-cor="#5aa9ff" style="background:#5aa9ff" title="Azul"></button>
+            <button type="button" class="cor" data-cor="#ff70c8" style="background:#ff70c8" title="Rosa"></button>
+            <button type="button" class="cor" data-cor="#b388ff" style="background:#b388ff" title="Roxo"></button>
+            <label class="cor-livre" title="Outra cor"><input id="corLivre" type="color" value="#ffffff"></label>
+            <span class="sep"></span>
+            <button type="button" class="btn fmt" data-cmd="removeFormat" title="Remover formatação do trecho selecionado">✕ Limpar</button>
+          </div>
+          <div id="fTexto" class="editor-rico" contenteditable="true" spellcheck="false"></div>
+          <span class="hint inline">Selecione um trecho da letra e clique no botão desejado. As linhas de acordes já aparecem em amarelo no palco e não recebem formatação.</span>
           <div class="linha acoes">
             <button type="submit" class="btn primary">Salvar</button>
             <button type="button" id="btnPreview" class="btn">Ver no modo Palco</button>

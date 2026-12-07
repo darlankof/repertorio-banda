@@ -68,6 +68,30 @@ textarea {
   font-family: "Consolas", "Courier New", monospace;
   font-size: 15px; line-height: 1.35; resize: vertical;
 }
+.editor-rico {
+  min-height: 420px; max-height: 65vh; overflow-y: auto;
+  background: var(--bg); color: var(--fg);
+  border: 1px solid #3a3a3a; border-radius: 8px; padding: 10px 12px;
+  font-family: "Consolas", "Courier New", monospace;
+  font-size: 15px; line-height: 1.35;
+  white-space: pre-wrap; word-break: break-word; outline: none;
+}
+.editor-rico:focus { border-color: var(--accent); }
+.fmt-barra {
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+  position: sticky; top: 0; z-index: 2;
+  background: var(--bg2); padding: 6px; border-radius: 8px;
+}
+.fmt-barra .btn.fmt { min-width: 42px; padding: 6px 10px; }
+.fmt-barra .sep { width: 1px; height: 26px; background: #3a3a3a; margin: 0 4px; }
+.fmt-barra .cor {
+  width: 28px; height: 28px; border-radius: 50%;
+  border: 2px solid #555; cursor: pointer; padding: 0;
+}
+.fmt-barra .cor:hover { border-color: #fff; }
+.cor-livre { flex-direction: row; }
+.cor-livre input { width: 34px; height: 30px; padding: 0; border: 0; background: none; cursor: pointer; }
+
 label { display: flex; flex-direction: column; gap: 4px; color: var(--dim); font-size: 14px; }
 label.btn { flex-direction: row; color: var(--fg); font-size: 16px; }
 
