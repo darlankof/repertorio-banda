@@ -64,7 +64,7 @@ function eff(song) {
   return {
     speed: p.speed ?? song.speed ?? DEFAULTS.speed,
     font: p.font ?? song.font ?? DEFAULTS.font,
-    transpose: p.transpose ?? DEFAULTS.transpose,
+    transpose: DEFAULTS.transpose, // controles de tom retirados do palco: sempre o tom original
   };
 }
 function setPref(song, key, val) {
@@ -408,9 +408,6 @@ function desenharLetra() {
   $('#letra').innerHTML = renderSong(atual, e.transpose);
   $('#velocidade').value = e.speed;
   $('#velInfo').textContent = e.speed;
-  const k = transposeKey(atual.key, e.transpose);
-  const delta = e.transpose ? ` (${e.transpose > 0 ? '+' : ''}${e.transpose})` : '';
-  $('#tomInfo').textContent = (k ? 'Tom ' + k : 'Tom') + delta;
 }
 
 // ---------- Rolagem automática ----------
@@ -514,8 +511,6 @@ $('#scroller').addEventListener('click', alternarRolagem);
 
 $('#btnFonteMais').addEventListener('click', () => { setPref(atual, 'font', Math.min(eff(atual).font + 2, 80)); desenharLetra(); });
 $('#btnFonteMenos').addEventListener('click', () => { setPref(atual, 'font', Math.max(eff(atual).font - 2, 12)); desenharLetra(); });
-$('#btnTomMais').addEventListener('click', () => { setPref(atual, 'transpose', (eff(atual).transpose + 1) % 12); desenharLetra(); });
-$('#btnTomMenos').addEventListener('click', () => { setPref(atual, 'transpose', (eff(atual).transpose - 1) % 12); desenharLetra(); });
 $('#velocidade').addEventListener('input', e => {
   setPref(atual, 'speed', +e.target.value);
   $('#velInfo').textContent = e.target.value;

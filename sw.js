@@ -1,6 +1,6 @@
 // Service worker: guarda o app para funcionar sem internet.
 // Ao alterar qualquer arquivo do app, aumente a versão abaixo.
-const CACHE = 'repertorio-v6';
+const CACHE = 'repertorio-v7';
 const ARQUIVOS = ['./', 'index.html', 'style.css', 'app.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'songs.json'];
 
 self.addEventListener('install', e => {

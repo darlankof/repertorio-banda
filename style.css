@@ -173,7 +173,6 @@ label.btn { flex-direction: row; color: var(--fg); font-size: 16px; }
 }
 .info { color: var(--dim); font-size: 15px; }
 .info.num { min-width: 2.2em; text-align: right; color: var(--fg); }
-#tomInfo { min-width: 4.5em; text-align: center; color: var(--chord); }
 
 /* ---------- Editor ---------- */
 #editor { display: flex; }
