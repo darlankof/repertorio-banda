@@ -1,14 +1,41 @@
 {
-  "updated": "2026-12-07T12:00:00.000Z",
+  "updated": "2026-12-07T15:08:13.525Z",
   "songs": [
     {
-      "id": "exemplo1",
-      "title": "Música de Exemplo",
-      "artist": "Repertório",
-      "key": "G",
+      "id": "mxdeb5cfd4s9n",
+      "title": "Come As You Are",
+      "artist": "Nirvana",
+      "key": "",
       "speed": 30,
       "font": 26,
-      "text": "[Intro] G  D/F#  Em  C\n\n[Primeira Parte]\n\nG              D/F#\n  Esta é uma letra de teste\nEm                C\n  Só para ver como fica\nG               D/F#\n  Os acordes ficam em cima\nEm           C       D\n  E a letra logo abaixo\n\n[Refrão]\n\nC          D\n  Toque na tela\n      G        Em\nPara a rolagem começar\nC           D\n  Toque de novo\n        G\nPara ela parar\n\n[Segunda Parte]\n\nG              D/F#\n  Use os botões ♭ e ♯\nEm                C\n  Para mudar o tom\nG               D/F#\n  E o A+ e o A−\nEm           C       D\n  Para o tamanho da letra\n\n[Final] C  D  G"
+      "text": "Come as you are, as you were\nAs I want you to be\nAs a friend, as a friend\nAs an old enemy\n\nTake your time, hurry up\nChoice is yours, don't be late\nTake a rest, as a friend\nAs an old memory, yeah\n\nMemory, yeah\nMemory, yeah\nMemory, yeah\n\nCome doused in mud, soaked in bleach\nAs I want you to be\nAs a trend, as a friend\nAs an old memory, yeah\n\nMemory, yeah\nMemory, yeah\nMemory, yeah\n\nAnd I swear that I don't have a gun\nNo, I don't have a gun\nNo, I don't have a gun\n\nMemory, yeah\nMemory, yeah\nMemory, yeah\n(No, I don't have a gun)\n\nAnd I swear that I don't have a gun\nNo, I don't have a gun\nNo, I don't have a gun\nNo, I don't have a gun\nNo, I don't have a gun\n\nMemory, yeah\nMemory, yeah"
+    },
+    {
+      "id": "mxdeigt7t2p59",
+      "title": "Away From The Sun",
+      "artist": "3 Doors Down",
+      "key": "",
+      "speed": 30,
+      "font": 26,
+      "text": "It's down to this, I've got to make this life make sense\nCan anyone tell what I've done?\nI miss the life, I miss the colors of the world\nCan anyone tell where I am?\n\n'Cause now again I've found myself so far down\nAway from the Sun that shines into the darkest place\nI'm so far down, away from the Sun again\nAway from the Sun again\n\nI'm over this, I'm tired of living in the dark\nCan anyone see me down here?\nThe feeling's gone, there's nothing left to lift me up\nBack into the world I know\n\n'Cause now again I've found myself so far down\nAway from the Sun that shines into the darkest place\nI'm so far down, away from the Sun\nThat shines to light the way for me\nTo find my way back into the arms\nThat care about the ones like me\nI'm so far down, away from the Sun again\n\nOh, no\nYeah\nOh, no\n\nIt's down to this, I've got to make this life make sense\nAnd now I can't tell what I've done\n\nAnd now again I've found myself\nSo far down, away from the Sun\nThat shines to light the way for me\n\n'Cause now again I've found myself so far down\nAway from the Sun that shines into the darkest place\nI'm so far down, away from the Sun\nThat shines to light the way for me\nTo find my way back into the arms\nThat care about the ones like me\nI'm so far down, away from the Sun again\n\nOh, no\nYeah\nI'm gone"
+    },
+    {
+      "id": "mxdekcb1qm5mu",
+      "title": "Man in the Box",
+      "artist": "Alice In Chains",
+      "key": "",
+      "speed": 30,
+      "font": 26,
+      "text": "I'm the man in the box\nBuried in my pit\nWon't you come and save me?\nSave me\n\nFeed my eyes\n(Can you sew them shut?)\nJesus Christ\n(Deny your maker)\nHe who tries\n(Will be wasted)\nOh, feed my eyes\n(Now you've sewn them shut)\n\nI'm the dog who gets beat\nShove my nose in shit\nWon't you come and save me?\nSave me\n\nFeed my eyes\n(Can you sew them shut?)\nJesus Christ\n(Deny your maker)\nHe who tries\n(Will be wasted)\nOh, feed my eyes\n(Now you've sewn them shut)\n\nFeed my eyes\n(Can you sew them shut?)\nJesus Christ\n(Deny your maker)\nHe who tries\n(Will be wasted)\nOh, feed my eyes\n(Now you've sewn them shut)"
+    },
+    {
+      "id": "mxdem6ph1vl14",
+      "title": "Would?",
+      "artist": "Alice In Chains",
+      "key": "",
+      "speed": 30,
+      "font": 26,
+      "text": "Know me, broken by my master\nTeach thee on, child, love of hereafter\n\nInto the flood again\nSame old trip it was back then\nSo I made a big mistake\nTry to see it once my way\n\nDrifting body, its sole desertion\nFlying not yet, quite the notion\n\nInto the flood again\nSame old trip it was back then\nSo I made a big mistake\nTry to see it once my way\n\nAh, into the flood again\nSame old trip it was back then\nSo I made a big mistake\nTry to see it once my way, yeah\n\nAm I wrong?\nHave I run too far to get home?\nHave I gone?\nLeft you here alone?\n\nAm I wrong?\nHave I run too far to get home? Yeah\nHave I gone?\nLeft you here alone?\nIf I would, could you?"
     }
   ],
   "setlists": []
