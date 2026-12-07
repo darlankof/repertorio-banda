@@ -36,7 +36,8 @@ body { display: flex; flex-direction: column; overflow: hidden; }
 }
 #topbar .brand { font-weight: 700; }
 #topbar nav { display: flex; gap: 6px; }
-.status { margin-left: auto; color: var(--dim); font-size: 14px; }
+.status { margin-left: auto; color: var(--dim); font-size: 14px; cursor: default; }
+.status.alerta { color: var(--chord); cursor: pointer; }
 
 .tab, .subtab {
   background: transparent; color: var(--dim);

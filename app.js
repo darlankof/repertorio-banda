@@ -43,6 +43,17 @@ function saveData(markDirty = true) {
   }
   lsSet(LS.data, data);
   updateStatus();
+  if (markDirty) agendarEnvio();
+}
+
+// Envio automático ao GitHub (só no aparelho que tem o token, ou seja, o notebook)
+let envioTimer = null, envioMsg = '';
+function agendarEnvio() {
+  if (!cfg.token) return;
+  clearTimeout(envioTimer);
+  envioMsg = '⇪ enviando em instantes…';
+  updateStatus();
+  envioTimer = setTimeout(() => enviarParaGitHub(true), 2500);
 }
 const songById = id => data.songs.find(s => s.id === id);
 
@@ -83,9 +94,11 @@ function fmtData(iso) {
 
 function updateStatus() {
   const dirty = lsGet(LS.dirty, false);
-  $('#syncStatus').textContent = dirty
-    ? '● alterações não enviadas ao GitHub'
-    : `Músicas de ${fmtData(data.updated)}`;
+  const el = $('#syncStatus');
+  el.textContent = envioMsg || (dirty
+    ? (cfg.token ? '● alterações não enviadas (toque aqui para enviar)' : '● alterações só neste aparelho')
+    : `✓ Músicas de ${fmtData(data.updated)}`);
+  el.classList.toggle('alerta', dirty && !envioMsg.startsWith('⇪'));
 }
 
 // ============================================================
@@ -752,14 +765,18 @@ async function lerRemoto() {
 }
 
 async function baixarDoGitHub(silencioso) {
-  const msg = t => { if (!silencioso) { toast(t); $('#ghMsg').textContent = t; } };
+  const msg = t => { if (!silencioso) { toast(t, 6000); $('#ghMsg').textContent = t; } };
   if (!navigator.onLine) { msg('Sem internet. Usando as músicas já salvas neste aparelho.'); return; }
   try {
     if (!silencioso) toast('Buscando músicas…');
     const remoto = await lerRemoto();
     if (!remoto || !isValidData(remoto.data)) { msg('Nenhuma lista de músicas encontrada no GitHub.'); return; }
     const rd = normalize(remoto.data);
-    if (rd.updated === data.updated) { msg('As músicas já estão atualizadas.'); return; }
+    if (rd.updated === data.updated) {
+      msg(`Nada de novo no GitHub (${rd.songs.length} música(s), versão de ${fmtData(rd.updated)}). ` +
+        'Se você alterou músicas no notebook, confira lá se o aviso no alto da tela mostra “✓ Músicas de…”.');
+      return;
+    }
     if (lsGet(LS.dirty, false)) {
       if (silencioso) return; // não sobrescreve edições locais automaticamente
       if (!confirm('Este aparelho tem alterações que ainda não foram enviadas ao GitHub. Substituí-las pela versão do GitHub?')) return;
@@ -776,11 +793,21 @@ async function baixarDoGitHub(silencioso) {
   }
 }
 
-async function enviarParaGitHub() {
-  const msg = t => { toast(t); $('#ghMsg').textContent = t; };
-  if (!cfg.token) { msg('Informe e salve o token de acesso antes de enviar.'); return; }
+let enviando = false;
+async function enviarParaGitHub(automatico = false) {
+  const msg = t => {
+    $('#ghMsg').textContent = t;
+    if (!automatico) toast(t);
+  };
+  const status = t => { envioMsg = t; updateStatus(); };
+  if (!cfg.token) { msg('Informe o token de acesso e clique em “Salvar configuração” antes de enviar.'); return; }
   if (!ghUrl()) { msg('Informe o usuário e o repositório do GitHub.'); return; }
+  if (!navigator.onLine) { status(''); msg('Sem internet: as músicas serão enviadas quando houver conexão.'); return; }
+  if (enviando) { agendarEnvio(); return; }
+  enviando = true;
+  const versao = data.updated;
   try {
+    status('⇪ enviando ao GitHub…');
     msg('Enviando…');
     let sha;
     const remoto = await lerRemoto();
@@ -788,10 +815,13 @@ async function enviarParaGitHub() {
       sha = remoto.sha;
       const base = lsGet(LS.base, null);
       const ru = remoto.data && remoto.data.updated;
-      if (ru && ru !== base && ru !== data.updated &&
-          !confirm(`A versão no GitHub (${fmtData(ru)}) foi alterada em outro aparelho depois da última sincronização. Sobrescrever mesmo assim?`)) {
-        msg('Envio cancelado.');
-        return;
+      if (ru && ru !== base && ru !== data.updated) {
+        const aviso = `A versão no GitHub (${fmtData(ru)}) foi alterada em outro aparelho depois da última sincronização.`;
+        if (automatico || !confirm(aviso + ' Sobrescrever mesmo assim?')) {
+          status('');
+          msg(aviso + ' Envio automático suspenso: resolva em Editor → Sincronização.');
+          return;
+        }
       }
     }
     const body = {
@@ -808,21 +838,34 @@ async function enviarParaGitHub() {
       const t = await r.text();
       throw new Error(`GitHub respondeu ${r.status}${r.status === 401 ? ' (token inválido)' : r.status === 403 || r.status === 404 ? ' (token sem permissão de escrita neste repositório)' : ''}: ${t.slice(0, 120)}`);
     }
-    lsSet(LS.dirty, false);
-    lsSet(LS.base, data.updated);
-    updateStatus();
+    lsSet(LS.base, versao);
+    if (data.updated === versao) lsSet(LS.dirty, false); // se editou durante o envio, continua pendente
+    status('');
     msg(`Enviado! ${data.songs.length} músicas no GitHub. No tablet, toque em “Atualizar músicas”.`);
+    if (automatico) toast('✓ Músicas enviadas ao GitHub');
+    if (lsGet(LS.dirty, false)) agendarEnvio();
   } catch (err) {
+    status('');
     msg('Falha no envio: ' + err.message);
+    toast('Falha ao enviar ao GitHub: ' + err.message, 6000);
+  } finally {
+    enviando = false;
   }
 }
+$('#syncStatus').addEventListener('click', () => {
+  if (lsGet(LS.dirty, false) && cfg.token) enviarParaGitHub(false);
+});
 
 $('#btnGhSalvarCfg').addEventListener('click', () => {
   cfg = { owner: $('#ghOwner').value.trim(), repo: $('#ghRepo').value.trim(), token: $('#ghToken').value.trim() };
   lsSet(LS.cfg, cfg);
-  $('#ghMsg').textContent = 'Configuração salva neste aparelho.';
+  $('#ghMsg').textContent = cfg.token
+    ? 'Configuração salva. A partir de agora, cada música salva neste aparelho é enviada automaticamente ao GitHub.'
+    : 'Configuração salva, mas sem token: as músicas ficam só neste aparelho.';
+  updateStatus();
+  if (lsGet(LS.dirty, false)) agendarEnvio();
 });
-$('#btnGhEnviar').addEventListener('click', enviarParaGitHub);
+$('#btnGhEnviar').addEventListener('click', () => enviarParaGitHub(false));
 $('#btnGhBaixar').addEventListener('click', () => baixarDoGitHub(false));
 
 // ---------- Exportar / importar arquivo ----------
@@ -875,8 +918,29 @@ async function iniciar() {
   }
   refreshTudo();
   showView('palcoLista');
-  if (navigator.onLine) baixarDoGitHub(true);
+  if (lsGet(LS.dirty, false)) agendarEnvio(); // pendências de antes: envia agora (só com token)
+  else if (navigator.onLine) baixarDoGitHub(true);
 }
+window.addEventListener('online', () => { if (lsGet(LS.dirty, false)) agendarEnvio(); });
+
+// ---------- Instalação como aplicativo ----------
+let pedidoInstalacao = null;
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  pedidoInstalacao = e;
+  $('#btnInstalar').classList.remove('hidden');
+});
+window.addEventListener('appinstalled', () => {
+  $('#btnInstalar').classList.add('hidden');
+  toast('App instalado! Abra pelo ícone “Repertório” na tela inicial.', 5000);
+});
+$('#btnInstalar').addEventListener('click', async () => {
+  if (!pedidoInstalacao) return;
+  pedidoInstalacao.prompt();
+  await pedidoInstalacao.userChoice;
+  pedidoInstalacao = null;
+  $('#btnInstalar').classList.add('hidden');
+});
 
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js').catch(() => {});
