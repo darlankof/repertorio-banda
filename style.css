@@ -164,8 +164,13 @@ label.btn { flex-direction: row; color: var(--fg); font-size: 16px; }
 .btn.play { min-width: 76px; background: var(--accent); border-color: var(--accent); color: #fff; font-size: 24px; }
 .btn.play.tocando { background: var(--danger); border-color: var(--danger); }
 .grupo { display: flex; align-items: center; gap: 6px; }
-.grupo.velocidade { flex: .5; min-width: 110px; }
-.grupo.velocidade input[type=range] { flex: 1; height: 40px; accent-color: var(--accent); }
+/* a barra ocupa no máximo metade do espaço livre; sem espaço, desce para outra linha em vez de invadir os botões */
+.grupo.velocidade { flex: .5 1 190px; min-width: 190px; overflow: hidden; }
+.grupo.velocidade input[type=range] {
+  flex: 1 1 0; width: 0; min-width: 0;
+  height: 40px; margin: 0; padding: 0; border: 0; background: none;
+  accent-color: var(--accent);
+}
 .info { color: var(--dim); font-size: 15px; }
 .info.num { min-width: 2.2em; text-align: right; color: var(--fg); }
 #tomInfo { min-width: 4.5em; text-align: center; color: var(--chord); }
