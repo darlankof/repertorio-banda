@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-14T15:03:49.578Z",
+  "updated": "2026-12-14T15:22:16.142Z",
   "songs": [
     {
       "id": "mxdeb5cfd4s9n",
@@ -548,9 +548,9 @@
       "key": "",
       "speed": 30,
       "font": 26,
-      "text": "​    D\n​If you, if you could return\n​              A\n​Don't let it burn, don't let it fade\n​                        C\n​I'm sure I'm not being rude\n\n​But it's just your attitude\n​                  G\n​It's tearing me apart\n\n​It's ruining everyday\n\n​    D\n​I swore, I swore I would be true\n​                  A\n​And honey so did you\n​                             C\n​So why were you holding her hand?\n\n​Is that the way we stand?\n​                        G\n​Were you lying all the time?\n\n​Was it just a game to you?\n\n\n​[Refrão]\n\n​               D\n​But I'm in so deep\n​                     A\n​You know I'm such a fool for you\n​                                C\n​You got me wrapped around your finger\n​                       G\n​Do you have to let it linger?\n\n​Do you have to? do you have to?\n​                       D\n​Do you have to let it linger?\n\n​[Ponte]\n\n​        A\n​Oh, I thought the world of you\n​           C\n​I thought nothing could go wrong\n​            G\n​But I was wrong, I was wrong\n\n​[Segunda Parte]\n\n​    D\n​If you, if you could get by\n​               A\n​Trying not to lie\n​                          C\n​Things wouldn't be so confused\n\n​And I wouldn't feel so used\n​                        G\n​But you always really knew\n\n​I just wanna be with you\n\n​[Refrão]\n\n​               D\n​But I'm in so deep\n​                     A\n​You know I'm such a fool for you\n​                                C\n​You got me wrapped around your finger\n​                       G\n​Do you have to let it linger?\n\n​Do you have to? do you have to?\n​                       D\n​Do you have to let it linger?\n\n​[Solo] A  C  G\n\n​[Refrão Final]\n\n​               D\n​But I'm in so deep\n​                     A\n​You know I'm such a fool for you\n​                                C\n​You got me wrapped around your finger\n​                       G\n​Do you have to let it linger?\n\n​Do you have to? do you have to?\n​                       D\n​Do you have to let it linger?\n\n​                     A\n​You know I'm such a fool for you\n​                                C\n​You got me wrapped around your finger\n​                       G\n​Do you have to let it linger?\n\n​Do you have to? do you have to?\n​                       D\n​Do you have to let it linger?\n\n​[Final] A  C  G  D",
+      "text": "\n\n\n\n\n\n\n\n​    D\n​If you, if you could return\n​              A\n​Don't let it burn, don't let it fade\n​                        C\n​I'm sure I'm not being rude\n\n​But it's just your attitude\n​                  G\n​It's tearing me apart\n\n​It's ruining everyday\n\n​    D\n​I swore, I swore I would be true\n​                  A\n​And honey so did you\n​                             C\n​So why were you holding her hand?\n\n​Is that the way we stand?\n​                        G\n​Were you lying all the time?\n\n​Was it just a game to you?\n\n\n​[Refrão]\n\n​               D\n​But I'm in so deep\n​                     A\n​You know I'm such a fool for you\n​                                C\n​You got me wrapped around your finger\n​                       G\n​Do you have to let it linger?\n\n​Do you have to? do you have to?\n​                       D\n​Do you have to let it linger?\n\n​[Ponte]\n\n​        A\n​Oh, I thought the world of you\n​           C\n​I thought nothing could go wrong\n​            G\n​But I was wrong, I was wrong\n\n​[Segunda Parte]\n\n​    D\n​If you, if you could get by\n​               A\n​Trying not to lie\n​                          C\n​Things wouldn't be so confused\n\n​And I wouldn't feel so used\n​                        G\n​But you always really knew\n\n​I just wanna be with you\n\n​[Refrão]\n\n​               D\n​But I'm in so deep\n​                     A\n​You know I'm such a fool for you\n​                                C\n​You got me wrapped around your finger\n​                       G\n​Do you have to let it linger?\n\n​Do you have to? do you have to?\n​                       D\n​Do you have to let it linger?\n\n​[Solo] A  C  G\n\n​[Refrão Final]\n\n​               D\n​But I'm in so deep\n​                     A\n​You know I'm such a fool for you\n​                                C\n​You got me wrapped around your finger\n​                       G\n​Do you have to let it linger?\n\n​Do you have to? do you have to?\n​                       D\n​Do you have to let it linger?\n\n​                     A\n​You know I'm such a fool for you\n​                                C\n​You got me wrapped around your finger\n​                       G\n​Do you have to let it linger?\n\n​Do you have to? do you have to?\n​                       D\n​Do you have to let it linger?\n\n​[Final] A  C  G  D",
       "fmt": {
-        "0": [
+        "8": [
           [
             5,
             6,
@@ -558,7 +558,7 @@
             "#ff9f1c"
           ]
         ],
-        "2": [
+        "10": [
           [
             15,
             16,
@@ -566,7 +566,7 @@
             "#ff9f1c"
           ]
         ],
-        "4": [
+        "12": [
           [
             25,
             26,
@@ -574,7 +574,7 @@
             "#ff9f1c"
           ]
         ],
-        "8": [
+        "16": [
           [
             19,
             20,
@@ -582,7 +582,7 @@
             "#ff9f1c"
           ]
         ],
-        "13": [
+        "21": [
           [
             5,
             6,
@@ -590,7 +590,7 @@
             "#ff9f1c"
           ]
         ],
-        "15": [
+        "23": [
           [
             19,
             20,
@@ -598,7 +598,7 @@
             "#ff9f1c"
           ]
         ],
-        "17": [
+        "25": [
           [
             29,
             31,
@@ -606,7 +606,7 @@
             "#ff9f1c"
           ]
         ],
-        "21": [
+        "29": [
           [
             23,
             26,
@@ -614,7 +614,7 @@
             "#ff9f1c"
           ]
         ],
-        "27": [
+        "35": [
           [
             1,
             9,
@@ -622,7 +622,7 @@
             "#ff4d5a"
           ]
         ],
-        "29": [
+        "37": [
           [
             16,
             17,
@@ -630,7 +630,7 @@
             "#ff9f1c"
           ]
         ],
-        "31": [
+        "39": [
           [
             22,
             23,
@@ -638,7 +638,7 @@
             "#ff9f1c"
           ]
         ],
-        "33": [
+        "41": [
           [
             33,
             34,
@@ -646,7 +646,7 @@
             "#ff9f1c"
           ]
         ],
-        "35": [
+        "43": [
           [
             24,
             25,
@@ -654,7 +654,7 @@
             "#ff9f1c"
           ]
         ],
-        "39": [
+        "47": [
           [
             24,
             25,
@@ -662,7 +662,7 @@
             "#ff9f1c"
           ]
         ],
-        "42": [
+        "50": [
           [
             1,
             8,
@@ -670,7 +670,7 @@
             "#ff4d5a"
           ]
         ],
-        "44": [
+        "52": [
           [
             9,
             10,
@@ -678,7 +678,7 @@
             "#ff9f1c"
           ]
         ],
-        "46": [
+        "54": [
           [
             12,
             13,
@@ -686,7 +686,7 @@
             "#ff9f1c"
           ]
         ],
-        "48": [
+        "56": [
           [
             12,
             14,
@@ -694,7 +694,7 @@
             "#ff9f1c"
           ]
         ],
-        "51": [
+        "59": [
           [
             0,
             16,
@@ -702,7 +702,7 @@
             "#ff4d5a"
           ]
         ],
-        "53": [
+        "61": [
           [
             5,
             6,
@@ -710,7 +710,7 @@
             "#ff9f1c"
           ]
         ],
-        "55": [
+        "63": [
           [
             16,
             17,
@@ -718,7 +718,7 @@
             "#ff9f1c"
           ]
         ],
-        "57": [
+        "65": [
           [
             27,
             28,
@@ -726,7 +726,7 @@
             "#ff9f1c"
           ]
         ],
-        "61": [
+        "69": [
           [
             25,
             26,
@@ -734,47 +734,47 @@
             "#ff9f1c"
           ]
         ],
-        "68": [
+        "76": [
           [
             16,
             17,
-            "",
-            "#ff9f1c"
-          ]
-        ],
-        "70": [
-          [
-            22,
-            23,
-            "",
-            "#ff9f1c"
-          ]
-        ],
-        "72": [
-          [
-            33,
-            34,
-            "",
-            "#ff9f1c"
-          ]
-        ],
-        "74": [
-          [
-            24,
-            25,
             "",
             "#ff9f1c"
           ]
         ],
         "78": [
           [
+            22,
+            23,
+            "",
+            "#ff9f1c"
+          ]
+        ],
+        "80": [
+          [
+            33,
+            34,
+            "",
+            "#ff9f1c"
+          ]
+        ],
+        "82": [
+          [
             24,
             25,
             "",
             "#ff9f1c"
           ]
         ],
-        "81": [
+        "86": [
+          [
+            24,
+            25,
+            "",
+            "#ff9f1c"
+          ]
+        ],
+        "89": [
           [
             0,
             15,
@@ -782,7 +782,7 @@
             "#ff4d5a"
           ]
         ],
-        "83": [
+        "91": [
           [
             0,
             15,
@@ -790,7 +790,7 @@
             "#ff4d5a"
           ]
         ],
-        "85": [
+        "93": [
           [
             16,
             17,
@@ -798,7 +798,7 @@
             "#ff9f1c"
           ]
         ],
-        "87": [
+        "95": [
           [
             22,
             23,
@@ -806,7 +806,7 @@
             "#ff9f1c"
           ]
         ],
-        "89": [
+        "97": [
           [
             33,
             34,
@@ -814,7 +814,7 @@
             "#ff9f1c"
           ]
         ],
-        "91": [
+        "99": [
           [
             24,
             25,
@@ -822,31 +822,7 @@
             "#ff9f1c"
           ]
         ],
-        "95": [
-          [
-            24,
-            25,
-            "",
-            "#ff9f1c"
-          ]
-        ],
-        "98": [
-          [
-            21,
-            23,
-            "",
-            "#ff9f1c"
-          ]
-        ],
-        "100": [
-          [
-            33,
-            34,
-            "",
-            "#ff9f1c"
-          ]
-        ],
-        "102": [
+        "103": [
           [
             24,
             25,
@@ -856,13 +832,37 @@
         ],
         "106": [
           [
+            21,
+            23,
+            "",
+            "#ff9f1c"
+          ]
+        ],
+        "108": [
+          [
+            33,
+            34,
+            "",
+            "#ff9f1c"
+          ]
+        ],
+        "110": [
+          [
             24,
             25,
             "",
             "#ff9f1c"
           ]
         ],
-        "109": [
+        "114": [
+          [
+            24,
+            25,
+            "",
+            "#ff9f1c"
+          ]
+        ],
+        "117": [
           [
             0,
             8,
