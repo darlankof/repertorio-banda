@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-14T15:22:16.142Z",
+  "updated": "2026-12-18T00:46:58.311Z",
   "songs": [
     {
       "id": "mxdeb5cfd4s9n",
@@ -877,6 +877,15 @@
           ]
         ]
       }
+    },
+    {
+      "id": "mxs9q6mf5f0gw",
+      "title": "Nova música",
+      "artist": "",
+      "key": "",
+      "speed": 30,
+      "font": 26,
+      "text": ""
     }
   ],
   "setlists": []
